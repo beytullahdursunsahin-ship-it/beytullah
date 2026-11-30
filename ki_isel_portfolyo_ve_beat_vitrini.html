@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAIRO | Müzik Prodüktörü & Ses Tasarımcısı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0d0d12',
+                        cardBg: 'rgba(255, 255, 255, 0.03)',
+                        neonPurple: '#a855f7',
+                        neonBlue: '#3b82f6',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'equalizer': 'equalizer 0.8s ease-in-out infinite alternate',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0d0d12;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        /* Glassmorphism Kart Stili */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+        /* Gradyan Metin */
+        .gradient-text {
+            background: linear-gradient(135deg, #c084fc 0%, #60a5fa 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Ekolayzer Bar Animasyonu */
+        @keyframes eq1 { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+        @keyframes eq2 { 0%, 100% { height: 16px; } 50% { height: 6px; } }
+        @keyframes eq3 { 0%, 100% { height: 8px; } 50% { height: 20px; } }
+        @keyframes eq4 { 0%, 100% { height: 14px; } 50% { height: 4px; } }
+        
+        .eq-bar-1 { animation: eq1 0.6s infinite ease-in-out; }
+        .eq-bar-2 { animation: eq2 0.5s infinite ease-in-out; }
+        .eq-bar-3 { animation: eq3 0.7s infinite ease-in-out; }
+        .eq-bar-4 { animation: eq4 0.55s infinite ease-in-out; }
+
+        /* Özel Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d12;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27273a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white pb-28">
+
+    <!-- Arka Plan Işık Efektleri -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute top-1/3 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px] animate-pulse-slow"></div>
+        <div class="absolute bottom-20 left-1/4 w-80 h-80 bg-indigo-600/15 rounded-full blur-[100px]"></div>
+    </div>
+
+    <!-- 1. Üst Menü (Navbar) -->
+    <header class="fixed top-0 w-full z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Marka / Sanatçı Logosu -->
+                <a href="#ana-sayfa" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-wave-square text-white text-lg"></i>
+                    </div>
+                    <span class="font-extrabold text-2xl tracking-wider text-white">KAIRO<span class="text-purple-500">.</span></span>
+                </a>
+
+                <!-- Masaüstü Menü -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#ana-sayfa" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Ana Sayfa</a>
+                    <a href="#parcalar" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Parçalar & Beatler</a>
+                    <a href="#hakkimda" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Hakkımda</a>
+                    <a href="#iletisim" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-white/10 hover:bg-purple-600 text-white transition-all duration-300 border border-white/10">İletişim</a>
+                </nav>
+
+                <!-- Mobil Menü Butonu -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" aria-label="Menüyü Aç" class="p-2.5 rounded-xl text-gray-300 hover:text-white hover:bg-white/10 transition">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#12121a]/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#ana-sayfa" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/10">Ana Sayfa</a>
+            <a href="#parcalar" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/10">Parçalar & Beatler</a>
+            <a href="#hakkimda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/10">Hakkımda</a>
+            <a href="#iletisim" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-purple-400 hover:bg-white/10">İletişim</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- 2. Hero (Giriş) Bölümü -->
+        <section id="ana-sayfa" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Sol Metin Alanı -->
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-purple-500 animate-ping"></span>
+                        <span>Yeni Beat Paketi "NEON GECE" Yayında</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1]">
+                        Müziğin ve Tasarımın <br class="hidden sm:block">
+                        <span class="gradient-text">Buluştuğu Nokta</span>
+                    </h1>
+
+                    <p class="text-gray-400 text-base sm:text-lg md:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Modern Trap, Lo-Fi ve Elektronik ses manzaraları üretiyorum. Projelerinize ruh katacak özgün altyapılar, miks/mastering hizmetleri ve görsel-işitsel deneyimler tasarlıyorum.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#parcalar" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-purple-600/30 hover:shadow-purple-600/50 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Parçaları Dinle</span>
+                        </a>
+                        <a href="#iletisim" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card hover:bg-white/10 text-white font-semibold border border-white/15 transition-all duration-300 flex items-center justify-center gap-3">
+                            <i class="fa-regular fa-paper-plane"></i>
+                            <span>İletişime Geç</span>
+                        </a>
+                    </div>
+
+                    <!-- İstatistikler -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">120+</div>
+                            <div class="text-xs sm:text-sm text-gray-400">Özgün Beat</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">2.4M</div>
+                            <div class="text-xs sm:text-sm text-gray-400">Toplam Dinlenme</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-white">45+</div>
+                            <div class="text-xs sm:text-sm text-gray-400">Mutlu Sanatçı</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel / Soyut Ses Kartı -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl glass-card p-6 sm:p-8 flex flex-col justify-between shadow-2xl border border-white/15 group">
+                        <!-- Arka plan neon parıltı -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl blur opacity-25 group-hover:opacity-45 transition duration-500 -z-10"></div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-semibold">ÖNE ÇIKAN PARÇA</span>
+                            <span class="text-xs text-gray-400 font-mono">140 BPM • F#m</span>
+                        </div>
+
+                        <!-- Soyut Dalga & Plak İllüstrasyonu -->
+                        <div class="my-auto flex flex-col items-center justify-center py-6">
+                            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-[#181824] to-[#262638] border-4 border-white/10 shadow-inner flex items-center justify-center">
+                                <div class="absolute inset-3 rounded-full border border-dashed border-purple-500/40 animate-spin" style="animation-duration: 18s;"></div>
+                                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-600 to-blue-500 flex items-center justify-center shadow-lg shadow-purple-500/40">
+                                    <button onclick="playTrackByIndex(0)" aria-label="Öne Çıkan Parçayı Çal" class="w-14 h-14 rounded-full bg-[#0d0d12] text-white flex items-center justify-center hover:scale-110 transition-transform">
+                                        <i class="fa-solid fa-play text-lg ml-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-white text-base">Gece Yarısı İstanbul</h3>
+                                <p class="text-xs text-gray-400">Dark Trap / Melodik Bas</p>
+                            </div>
+                            <button onclick="playTrackByIndex(0)" class="px-4 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600 text-purple-200 hover:text-white text-xs font-semibold transition">
+                                Dinle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Parçalar & Beat Vitrini Bölümü -->
+        <section id="parcalar" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-purple-400 font-semibold text-sm tracking-wider uppercase">Katalog & Vitrin</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Parçalar & Beatler</h2>
+                        <p class="text-gray-400 mt-2 max-w-xl text-sm sm:text-base">
+                            Canlı sentezleyici motoru ile parçaları anında önizleyin. Bir parçaya tıklayarak alt oynatıcıyı aktif edebilirsiniz.
+                        </p>
+                    </div>
+
+                    <!-- Kategori Filtre Butonları -->
+                    <div class="flex flex-wrap gap-2" id="filter-buttons">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-purple-600 text-white transition">Tümü</button>
+                        <button data-filter="Trap" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-gray-300 hover:text-white transition">Trap</button>
+                        <button data-filter="Lo-Fi" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-gray-300 hover:text-white transition">Lo-Fi</button>
+                        <button data-filter="Synthwave" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium glass-card text-gray-300 hover:text-white transition">Synthwave</button>
+                    </div>
+                </div>
+
+                <!-- Parça Kartları Listesi -->
+                <div id="tracks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- JavaScript ile dinamik olarak doldurulacak -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Hakkımda & Yetenekler Bölümü -->
+        <section id="hakkimda" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Biyografi Alanı -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <span class="text-blue-400 font-semibold text-sm tracking-wider uppercase">Biyografi</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Sesin Mimarisini Yeniden Kurguluyorum</h2>
+                        <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                            Merhaba, ben <strong class="text-white">Kairo</strong>. 7 yılı aşkın süredir elektronik müzik prodüksiyonu, beat yapımı ve ses tasarımı üzerine çalışıyorum. Analog sıcaklığı dijital keskinlikle birleştirerek her projeye kendine has bir atmosfer kazandırıyorum.
+                        </p>
+                        <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                            Bağımsız sanatçılar, oyun geliştiricileri ve içerik üreticileri için özel altyapılar üretiyor; ayrıca parçaların endüstri standartlarında duyulması için detaylı miks ve mastering süreçleri yürütüyorum.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-gray-300">FL Studio 21</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-gray-300">Ableton Live</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-gray-300">Serum & Analog Lab</span>
+                            <span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-gray-300">FabFilter Pro</span>
+                        </div>
+                    </div>
+
+                    <!-- Yetenek Kartları -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Kart 1 -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-5">
+                                <i class="fa-solid fa-sliders text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Özel Beat Prodüksiyonu</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Vokal tarzınıza ve hikayenize özel, sıfırdan bestelenmiş özgün Trap, Drill, R&B ve Lo-Fi altyapılar.
+                            </p>
+                        </div>
+
+                        <!-- Kart 2 -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-5">
+                                <i class="fa-solid fa-compact-disc text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Miks & Mastering</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Spotify, Apple Music ve kulüp sistemlerinde kristal netliğinde ve güçlü bas dengesiyle duyulan profesyonel sonuçlar.
+                            </p>
+                        </div>
+
+                        <!-- Kart 3 -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-5">
+                                <i class="fa-solid fa-waveform-lines fa-wave-square text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Ses Tasarımı & Synth</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Oyunlar, kısa filmler ve reklam projeleri için fütüristik efektler, atmosferik dokular ve özel synth yamaları.
+                            </p>
+                        </div>
+
+                        <!-- Kart 4 -->
+                        <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1">
+                            <div class="w-12 h-12 rounded-2xl bg-pink-600/20 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-5">
+                                <i class="fa-solid fa-microphone-lines text-xl"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Vokal Düzenleme</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">
+                                Doğal ton düzeltme, armoni kurgusu ve modern vokal efekt zincirleriyle kayıtlarınızı bir üst seviyeye taşıma.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. İletişim Bölümü -->
+        <section id="iletisim" class="py-24 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                        <!-- Sol Bilgi & Sosyal Medya -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                            <div>
+                                <span class="text-purple-400 font-semibold text-sm tracking-wider uppercase">İş Birliği & Lisanslama</span>
+                                <h2 class="text-3xl font-extrabold text-white mt-2">Birlikte Üretelim</h2>
+                                <p class="text-gray-400 mt-4 text-sm leading-relaxed">
+                                    Beat lisanslama, özel prodüksiyon talepleri veya sadece merhaba demek için formu doldurabilirsiniz. En kısa sürede dönüş yapıyorum.
+                                </p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3 text-sm text-gray-300">
+                                    <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-purple-400">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </div>
+                                    <span>iletisim@kairobeats.com</span>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm text-gray-300">
+                                    <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-blue-400">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <span>İstanbul, Türkiye</span>
+                                </div>
+                            </div>
+
+                            <!-- Sosyal Medya İkonları -->
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mb-3">Sosyal Medya</p>
+                                <div class="flex items-center gap-3">
+                                    <a href="#iletisim" aria-label="Spotify" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-green-400 hover:border-green-400/40 transition">
+                                        <i class="fa-brands fa-spotify text-lg"></i>
+                                    </a>
+                                    <a href="#iletisim" aria-label="SoundCloud" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-orange-400 hover:border-orange-400/40 transition">
+                                        <i class="fa-brands fa-soundcloud text-lg"></i>
+                                    </a>
+                                    <a href="#iletisim" aria-label="Instagram" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-pink-400 hover:border-pink-400/40 transition">
+                                        <i class="fa-brands fa-instagram text-lg"></i>
+                                    </a>
+                                    <a href="#iletisim" aria-label="YouTube" class="w-11 h-11 rounded-xl glass-card flex items-center justify-center text-gray-300 hover:text-red-400 hover:border-red-400/40 transition">
+                                        <i class="fa-brands fa-youtube text-lg"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sağ İletişim Formu -->
+                        <div class="lg:col-span-7">
+                            <form id="contact-form" class="space-y-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium text-gray-300 mb-2">Adınız / Sanatçı Adınız</label>
+                                    <input type="text" id="name" required placeholder="Örn: Mert Yılmaz" 
+                                        class="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-xs font-medium text-gray-300 mb-2">E-posta Adresiniz</label>
+                                    <input type="email" id="email" required placeholder="ornek@eposta.com" 
+                                        class="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition text-sm">
+                                </div>
+
+                                <div>
+                                    <label for="message" class="block text-xs font-medium text-gray-300 mb-2">Mesajınız veya Proje Detayları</label>
+                                    <textarea id="message" rows="4" required placeholder="Hangi beat ile ilgileniyorsunuz veya nasıl bir proje planlıyorsunuz?" 
+                                        class="w-full px-4 py-3.5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500 focus:bg-white/10 transition text-sm resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold shadow-lg shadow-purple-600/25 transition-all duration-300 flex items-center justify-center gap-2">
+                                    <span>Mesajı Gönder</span>
+                                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                                </button>
+                            </form>
+
+                            <!-- Gönderildi Bildirim Kutusu -->
+                            <div id="form-feedback" class="hidden mt-5 p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm flex items-center gap-3">
+                                <i class="fa-solid fa-circle-check text-lg"></i>
+                                <div>
+                                    <p class="font-semibold">Mesajınız başarıyla iletildi!</p>
+                                    <p class="text-xs text-emerald-200/80 mt-0.5">En kısa sürede e-posta üzerinden dönüş yapılacaktır.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-gray-500">
+        <p>© 2026 KAIRO Studio. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!-- Sabit (Sticky) Alt Müzik Çalar Çubuğu -->
+    <div id="sticky-player" class="fixed bottom-0 left-0 right-0 z-50 translate-y-full transition-transform duration-500">
+        <div class="bg-[#12121b]/95 backdrop-blur-2xl border-t border-purple-500/30 shadow-[0_-10px_40px_rgba(0,0,0,0.6)]">
+            <!-- İlerleme Çubuğu (Üst Kenarda İnce Çizgi) -->
+            <div id="progress-container" class="w-full h-1.5 bg-white/10 cursor-pointer group relative">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-blue-500 w-0 transition-all duration-150 relative">
+                    <span class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-white shadow opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+                <!-- Parça Bilgileri -->
+                <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                    <div id="player-cover" class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center shrink-0 shadow-md">
+                        <i class="fa-solid fa-music text-white"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h4 id="player-title" class="text-sm sm:text-base font-bold text-white truncate">Parça Seçilmedi</h4>
+                        <div class="flex items-center gap-2 text-xs text-gray-400">
+                            <span id="player-genre">Trap</span>
+                            <span>•</span>
+                            <span id="player-bpm">140 BPM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Oynatma Kontrolleri -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <button id="prev-btn" aria-label="Önceki Parça" class="p-2 text-gray-400 hover:text-white transition">
+                        <i class="fa-solid fa-backward-step text-base sm:text-lg"></i>
+                    </button>
+                    
+                    <button id="play-pause-btn" aria-label="Oynat veya Duraklat" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-[#0d0d12] hover:scale-105 active:scale-95 transition flex items-center justify-center shadow-lg">
+                        <i id="play-pause-icon" class="fa-solid fa-play text-base sm:text-lg ml-0.5"></i>
+                    </button>
+                    
+                    <button id="next-btn" aria-label="Sonraki Parça" class="p-2 text-gray-400 hover:text-white transition">
+                        <i class="fa-solid fa-forward-step text-base sm:text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Süre ve Ses Kontrolü -->
+                <div class="hidden md:flex items-center justify-end gap-4 flex-1">
+                    <div class="text-xs font-mono text-gray-400">
+                        <span id="current-time">0:00</span> / <span id="total-duration">0:30</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="mute-btn" aria-label="Sesi Kapat" class="text-gray-400 hover:text-white">
+                            <i id="volume-icon" class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" aria-label="Ses Seviyesi"
+                            class="w-20 accent-purple-500 h-1 bg-white/20 rounded-lg cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Uygulama Mantığı & Web Audio API Sentezleyici -->
+    <script>
+        /**
+         * Örnek Parça / Beat Verileri
+         * Her parça kendi BPM, akor dizilimi ve ses karakterine sahiptir.
+         */
+        const tracks = [
+            {
+                id: 0,
+                title: "Gece Yarısı İstanbul",
+                genre: "Trap",
+                bpm: 140,
+                key: "F# Min",
+                duration: 32,
+                gradient: "from-purple-600 to-indigo-600",
+                notes: [185.00, 220.00, 277.18, 246.94], // F#3, A3, C#4, B3
+                bassNotes: [46.25, 55.00, 69.30, 61.74],
+                waveType: "sawtooth"
+            },
+            {
+                id: 1,
+                title: "Yağmurlu Kadıköy",
+                genre: "Lo-Fi",
+                bpm: 85,
+                key: "C Maj7",
+                duration: 30,
+                gradient: "from-blue-500 to-teal-500",
+                notes: [261.63, 329.63, 392.00, 493.88], // C4, E4, G4, B4
+                bassNotes: [65.41, 82.41, 98.00, 61.74],
+                waveType: "sine"
+            },
+            {
+                id: 2,
+                title: "Siber Ufuk 2084",
+                genre: "Synthwave",
+                bpm: 118,
+                key: "D Min",
+                duration: 36,
+                gradient: "from-pink-600 to-purple-600",
+                notes: [293.66, 349.23, 440.00, 392.00], // D4, F4, A4, G4
+                bassNotes: [73.42, 87.31, 110.00, 98.00],
+                waveType: "triangle"
+            },
+            {
+                id: 3,
+                title: "Karanlık Sokaklar",
+                genre: "Trap",
+                bpm: 145,
+                key: "E Min",
+                duration: 28,
+                gradient: "from-violet-600 to-blue-600",
+                notes: [164.81, 196.00, 246.94, 261.63], // E3, G3, B3, C4
+                bassNotes: [41.20, 49.00, 61.74, 65.41],
+                waveType: "sawtooth"
+            },
+            {
+                id: 4,
+                title: "Sabah Kahvesi & Plak",
+                genre: "Lo-Fi",
+                bpm: 80,
+                key: "A Min7",
+                duration: 30,
+                gradient: "from-amber-500 to-orange-600",
+                notes: [220.00, 261.63, 329.63, 392.00], // A3, C4, E4, G4
+                bassNotes: [55.00, 65.41, 82.41, 98.00],
+                waveType: "sine"
+            },
+            {
+                id: 5,
+                title: "Neon Hız Yolu",
+                genre: "Synthwave",
+                bpm: 124,
+                key: "G Min",
+                duration: 34,
+                gradient: "from-cyan-500 to-blue-600",
+                notes: [196.00, 233.08, 293.66, 349.23], // G3, Bb3, D4, F4
+                bassNotes: [49.00, 58.27, 73.42, 87.31],
+                waveType: "triangle"
+            }
+        ];
+
+        // Uygulama Durumu (State)
+        let currentTrackIndex = -1;
+        let isPlaying = false;
+        let currentFilter = 'all';
+        let elapsedSeconds = 0;
+        let progressInterval = null;
+        let stepInterval = null;
+        let currentStep = 0;
+
+        // Web Audio API Değişkenleri
+        let audioCtx = null;
+        let masterGain = null;
+        let isMuted = false;
+        let savedVolume = 0.7;
+
+        /**
+         * Web Audio API Başlatıcı
+         */
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = savedVolume;
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        /**
+         * Sentezlenmiş Kick (Bas Davul) Sesi Üretir
+         */
+        function triggerKick(time) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(140, time);
+            osc.frequency.exponentialRampToValueAtTime(0.01, time + 0.35);
+
+            gain.gain.setValueAtTime(0.9, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.35);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(time);
+            osc.stop(time + 0.35);
+        }
+
+        /**
+         * Sentezlenmiş Snare / Clap Sesi Üretir
+         */
+        function triggerSnare(time) {
+            if (!audioCtx) return;
+            const bufferSize = audioCtx.sampleRate * 0.15;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.value = 900;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.35, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.15);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            noise.start(time);
+        }
+
+        /**
+         * Sentezlenmiş Hi-Hat Sesi Üretir
+         */
+        function triggerHiHat(time, isOpen = false) {
+            if (!audioCtx) return;
+            const duration = isOpen ? 0.12 : 0.04;
+            const bufferSize = audioCtx.sampleRate * duration;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'highpass';
+            filter.frequency.value = 6500;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.14, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + duration);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            noise.start(time);
+        }
+
+        /**
+         * Sentezlenmiş Melodi ve 808 Bas Sesi Üretir
+         */
+        function triggerSynth(freq, bassFreq, waveType, time) {
+            if (!audioCtx) return;
+
+            // Melodi Sesi
+            const osc = audioCtx.createOscillator();
+            const filter = audioCtx.createBiquadFilter();
+            const gain = audioCtx.createGain();
+
+            osc.type = waveType;
+            osc.frequency.setValueAtTime(freq, time);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, time);
+            filter.frequency.exponentialRampToValueAtTime(400, time + 0.4);
+
+            gain.gain.setValueAtTime(0.22, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.45);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(time);
+            osc.stop(time + 0.45);
+
+            // Alt 808 Bas Sesi
+            const bassOsc = audioCtx.createOscillator();
+            const bassGain = audioCtx.createGain();
+            bassOsc.type = 'sine';
+            bassOsc.frequency.setValueAtTime(bassFreq, time);
+
+            bassGain.gain.setValueAtTime(0.45, time);
+            bassGain.gain.exponentialRampToValueAtTime(0.001, time + 0.5);
+
+            bassOsc.connect(bassGain);
+            bassGain.connect(masterGain);
+
+            bassOsc.start(time);
+            bassOsc.stop(time + 0.5);
+        }
+
+        /**
+         * Ritim Döngüsünü Başlatır (16 Adımlı Sequencer)
+         */
+        function startBeatSequencer(track) {
+            stopBeatSequencer();
+            initAudioContext();
+
+            const stepDurationMs = (60 / track.bpm / 4) * 1000; // 16'lık nota süresi
+            currentStep = 0;
+
+            const playStep = () => {
+                if (!isPlaying) return;
+                const now = audioCtx.currentTime;
+                const barIndex = Math.floor(currentStep / 4) % track.notes.length;
+
+                // Kick vuruşları (0, 6, 10. adımlar Trap/Elektronik hissiyatı verir)
+                if (currentStep === 0 || currentStep === 6 || currentStep === 10) {
+                    triggerKick(now);
+                }
+
+                // Snare / Clap vuruşları (4 ve 12. adımlar)
+                if (currentStep === 4 || currentStep === 12) {
+                    triggerSnare(now);
+                }
+
+                // Hi-Hat vuruşları
+                if (currentStep % 2 === 0) {
+                    triggerHiHat(now, currentStep === 14);
+                } else if (track.genre === 'Trap' && (currentStep === 7 || currentStep === 15)) {
+                    // Trap hi-hat roll efekti
+                    triggerHiHat(now, false);
+                }
+
+                // Melodi & Bas (Her 4 adımda bir akor/nota değişimi)
+                if (currentStep % 4 === 0) {
+                    triggerSynth(track.notes[barIndex], track.bassNotes[barIndex], track.waveType, now);
+                } else if (currentStep % 2 === 0 && track.genre === 'Synthwave') {
+                    // Synthwave arpej hissiyatı
+                    triggerSynth(track.notes[barIndex] * 1.5, track.bassNotes[barIndex], 'triangle', now);
+                }
+
+                currentStep = (currentStep + 1) % 16;
+            };
+
+            playStep();
+            stepInterval = setInterval(playStep, stepDurationMs);
+        }
+
+        function stopBeatSequencer() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+                stepInterval = null;
+            }
+        }
+
+        /**
+         * Süre Formatlayıcı (Örn: 0:15)
+         */
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+
+        /**
+         * Parça Kartlarını Ekrana Çizer
+         */
+        function renderTracks() {
+            const container = document.getElementById('tracks-container');
+            container.innerHTML = '';
+
+            const filteredTracks = currentFilter === 'all' 
+                ? tracks 
+                : tracks.filter(t => t.genre === currentFilter);
+
+            filteredTracks.forEach((track) => {
+                const isCurrent = currentTrackIndex === track.id;
+                const isCardPlaying = isCurrent && isPlaying;
+
+                const card = document.createElement('div');
+                card.className = `glass-card rounded-3xl p-5 transition-all duration-300 cursor-pointer group relative overflow-hidden ${isCurrent ? 'border-purple-500/60 bg-white/[0.06] shadow-lg shadow-purple-500/10' : ''}`;
+                card.onclick = () => toggleTrack(track.id);
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <!-- Kapak & Oynat İkonu -->
+                        <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition"></div>
+                            <button aria-label="${track.title} Oynat" class="relative z-10 w-10 h-10 rounded-full bg-white/95 text-[#0d0d12] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${isCardPlaying ? 'fa-pause' : 'fa-play'} text-sm ${isCardPlaying ? '' : 'ml-0.5'}"></i>
+                            </button>
+                        </div>
+
+                        <!-- Parça Detayları -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-white/10 text-[11px] font-semibold text-purple-300">${track.genre}</span>
+                                <span class="text-xs font-mono text-gray-400">${track.bpm} BPM</span>
+                            </div>
+                            
+                            <h3 class="text-base sm:text-lg font-bold text-white truncate mt-1.5 group-hover:text-purple-300 transition-colors">
+                                ${track.title}
+                            </h3>
+
+                            <div class="flex items-center justify-between mt-2 text-xs text-gray-400">
+                                <span>Ton: <strong class="text-gray-300 font-normal">${track.key}</strong></span>
+                                <span>${formatTime(track.duration)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Çalarken Görünecek Canlı Ekolayzer Çubukları -->
+                    <div class="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
+                        <div class="flex items-end gap-1 h-5">
+                            ${isCardPlaying ? `
+                                <span class="w-1 bg-purple-400 rounded-full eq-bar-1"></span>
+                                <span class="w-1 bg-blue-400 rounded-full eq-bar-2"></span>
+                                <span class="w-1 bg-purple-400 rounded-full eq-bar-3"></span>
+                                <span class="w-1 bg-blue-400 rounded-full eq-bar-4"></span>
+                                <span class="w-1 bg-purple-400 rounded-full eq-bar-2"></span>
+                                <span class="text-[11px] text-purple-300 ml-2 font-medium">Şu an çalıyor...</span>
+                            ` : `
+                                <span class="w-1 h-1.5 bg-white/20 rounded-full"></span>
+                                <span class="w-1 h-2.5 bg-white/20 rounded-full"></span>
+                                <span class="w-1 h-1.5 bg-white/20 rounded-full"></span>
+                                <span class="w-1 h-2 bg-white/20 rounded-full"></span>
+                                <span class="text-[11px] text-gray-500 ml-2">Önizlemek için tıklayın</span>
+                            `}
+                        </div>
+                        <span class="text-xs font-semibold text-purple-400 group-hover:translate-x-1 transition-transform">
+                            Lisansla <i class="fa-solid fa-chevron-right text-[10px] ml-0.5"></i>
+                        </span>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Parça Seçimi ve Oynat/Duraklat Yönetimi
+         */
+        function toggleTrack(trackId) {
+            if (currentTrackIndex === trackId) {
+                // Aynı parçaya tıklandıysa oynat/duraklat değiştir
+                if (isPlaying) {
+                    pauseTrack();
+                } else {
+                    resumeTrack();
+                }
+            } else {
+                // Yeni parça seçildi
+                playTrackByIndex(trackId);
+            }
+        }
+
+        function playTrackByIndex(index) {
+            currentTrackIndex = index;
+            const track = tracks[currentTrackIndex];
+            elapsedSeconds = 0;
+            isPlaying = true;
+
+            // Alt oynatıcıyı görünür yap
+            const stickyPlayer = document.getElementById('sticky-player');
+            stickyPlayer.classList.remove('translate-y-full');
+
+            // Alt oynatıcı bilgilerini güncelle
+            document.getElementById('player-title').textContent = track.title;
+            document.getElementById('player-genre').textContent = track.genre;
+            document.getElementById('player-bpm').textContent = `${track.bpm} BPM`;
+            document.getElementById('total-duration').textContent = formatTime(track.duration);
+            document.getElementById('current-time').textContent = '0:00';
+            document.getElementById('progress-bar').style.width = '0%';
+
+            const cover = document.getElementById('player-cover');
+            cover.className = `w-12 h-12 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 shadow-md`;
+
+            updatePlayPauseUI();
+            renderTracks();
+            startBeatSequencer(track);
+            startProgressTimer(track);
+        }
+
+        function pauseTrack() {
+            isPlaying = false;
+            stopBeatSequencer();
+            clearInterval(progressInterval);
+            updatePlayPauseUI();
+            renderTracks();
+        }
+
+        function resumeTrack() {
+            if (currentTrackIndex === -1) {
+                playTrackByIndex(0);
+                return;
+            }
+            isPlaying = true;
+            const track = tracks[currentTrackIndex];
+            updatePlayPauseUI();
+            renderTracks();
+            startBeatSequencer(track);
+            startProgressTimer(track);
+        }
+
+        function updatePlayPauseUI() {
+            const icon = document.getElementById('play-pause-icon');
+            if (isPlaying) {
+                icon.className = 'fa-solid fa-pause text-base sm:text-lg';
+            } else {
+                icon.className = 'fa-solid fa-play text-base sm:text-lg ml-0.5';
+            }
+        }
+
+        /**
+         * İlerleme Çubuğu Zamanlayıcısı
+         */
+        function startProgressTimer(track) {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (!isPlaying) return;
+                elapsedSeconds += 0.25;
+
+                if (elapsedSeconds >= track.duration) {
+                    // Süre dolunca sonraki parçaya geç
+                    const nextIndex = (currentTrackIndex + 1) % tracks.length;
+                    playTrackByIndex(nextIndex);
+                    return;
+                }
+
+                const percentage = (elapsedSeconds / track.duration) * 100;
+                document.getElementById('progress-bar').style.width = `${percentage}%`;
+                document.getElementById('current-time').textContent = formatTime(elapsedSeconds);
+            }, 250);
+        }
+
+        // Oynatıcı Buton Eventleri
+        document.getElementById('play-pause-btn').addEventListener('click', () => {
+            if (isPlaying) pauseTrack();
+            else resumeTrack();
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            const nextIndex = (currentTrackIndex + 1) % tracks.length;
+            playTrackByIndex(nextIndex);
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            const prevIndex = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            playTrackByIndex(prevIndex);
+        });
+
+        // İlerleme çubuğuna tıklayarak sarma
+        document.getElementById('progress-container').addEventListener('click', (e) => {
+            if (currentTrackIndex === -1) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            const track = tracks[currentTrackIndex];
+            elapsedSeconds = ratio * track.duration;
+            document.getElementById('progress-bar').style.width = `${ratio * 100}%`;
+            document.getElementById('current-time').textContent = formatTime(elapsedSeconds);
+        });
+
+        // Ses Seviyesi ve Sessize Alma Kontrolü
+        const volumeSlider = document.getElementById('volume-slider');
+        const muteBtn = document.getElementById('mute-btn');
+        const volumeIcon = document.getElementById('volume-icon');
+
+        volumeSlider.addEventListener('input', (e) => {
+            savedVolume = parseFloat(e.target.value);
+            isMuted = savedVolume === 0;
+            if (masterGain) masterGain.gain.value = savedVolume;
+            volumeIcon.className = isMuted ? 'fa-solid fa-volume-xmark text-sm text-red-400' : 'fa-solid fa-volume-high text-sm';
+        });
+
+        muteBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            if (isMuted) {
+                if (masterGain) masterGain.gain.value = 0;
+                volumeSlider.value = 0;
+                volumeIcon.className = 'fa-solid fa-volume-xmark text-sm text-red-400';
+            } else {
+                const restoreVol = savedVolume > 0 ? savedVolume : 0.7;
+                if (masterGain) masterGain.gain.value = restoreVol;
+                volumeSlider.value = restoreVol;
+                volumeIcon.className = 'fa-solid fa-volume-high text-sm';
+            }
+        });
+
+        // Kategori Filtreleme
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-purple-600', 'text-white');
+                    b.classList.add('glass-card', 'text-gray-300');
+                });
+                btn.classList.remove('glass-card', 'text-gray-300');
+                btn.classList.add('bg-purple-600', 'text-white');
+
+                currentFilter = btn.getAttribute('data-filter');
+                renderTracks();
+            });
+        });
+
+        // Mobil Menü Aç/Kapa
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // İletişim Formu Gönderim İşlemi
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('form-feedback');
+            feedback.classList.remove('hidden');
+            e.target.reset();
+
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 6000);
+        });
+
+        // Sayfa Yüklendiğinde Parçaları Listele
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTracks();
+        });
+    </script>
+</body>
+</html>
