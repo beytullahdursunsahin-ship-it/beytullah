@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karanlık Portfolyo & Beat Vitrini</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">STUDIO<span>808</span></a>
+      <nav class="nav-links">
+        <a href="#beats">Beatler</a>
+        <a href="#hakkimda">Hakkımda</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana Karşılama Alanı -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge">Yeni Katalog Yayında</span>
+      <h1>Duygusal Trap, Lo-Fi & Modern Sound Tasarımı</h1>
+      <p>
+        Ağır 808 baslar, atmosferik synth melodileri ve özgün prodüksiyonlar.
+        Parçalara tıklayarak tarayıcı üzerinden anında canlı önizleme dinleyebilirsin.
+      </p>
+      <div class="hero-actions">
+        <a href="#beats" class="btn btn-primary">Beatleri Dinle</a>
+        <a href="#iletisim" class="btn btn-secondary">Özel Proje Talebi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beat Vitrini -->
+  <section id="beats" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Beat Vitrini</h2>
+          <p class="subtitle">Kategori seçerek parçaları filtrele ve oynatmak için karta tıkla.</p>
+        </div>
+        <div class="filters" id="filter-buttons">
+          <button class="filter-btn active" data-filter="all">Tümü</button>
+          <button class="filter-btn" data-filter="trap">Trap</button>
+          <button class="filter-btn" data-filter="lofi">Lo-Fi</button>
+          <button class="filter-btn" data-filter="synthwave">Synthwave</button>
+        </div>
+      </div>
+
+      <div class="beat-grid" id="beat-grid">
+        <!-- JS tarafından doldurulacak -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Hakkımda -->
+  <section id="hakkimda" class="section">
+    <div class="container">
+      <div class="about-card glass">
+        <div class="about-text">
+          <h2>Hakkımda</h2>
+          <p>
+            Bağımsız müzik prodüktörü ve ses tasarımcısı olarak modern Türkçe rap,
+            melodik trap ve lo-fi türlerinde özgün altyapılar üretiyorum. Her projede
+            temiz miks, güçlü alt frekanslar ve vokal için geniş alan bırakmaya odaklanıyorum.
+          </p>
+          <div class="stats">
+            <div class="stat-item">
+              <strong>50+</strong>
+              <span>Yayınlanan Beat</span>
+            </div>
+            <div class="stat-item">
+              <strong>24-Bit</strong>
+              <span>WAV & Stems</span>
+            </div>
+            <div class="stat-item">
+              <strong>%100</strong>
+              <span>Özgün Prodüksiyon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İletişim -->
+  <section id="iletisim" class="section">
+    <div class="container">
+      <div class="contact-wrapper glass">
+        <h2>İletişime Geç</h2>
+        <p class="subtitle">Özel beat siparişi, lisanslama veya iş birlikleri için mesaj bırak.</p>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <input type="text" id="name" placeholder="Adın veya Sanatçı Adın" required />
+            <input type="email" id="email" placeholder="E-posta Adresin" required />
+          </div>
+          <textarea id="message" rows="4" placeholder="Proje detaylarından bahset..." required></textarea>
+          <button type="submit" class="btn btn-primary">Mesajı Gönder</button>
+          <p id="form-feedback" class="feedback"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sabit Alt Müzik Çalar -->
+  <footer class="player-bar glass" id="player-bar">
+    <div class="container player-content">
+      <div class="now-playing">
+        <div class="cover-dot" id="player-color"></div>
+        <div>
+          <strong id="player-title">Bir beat seçin</strong>
+          <span id="player-meta">Oynatmak için yukarıdaki kartlara tıklayın</span>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button id="play-pause-btn" class="play-btn" aria-label="Oynat/Duraklat">▶</button>
+        <div class="visualizer" id="visualizer">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="volume-control">
+        <span>Ses</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.6" />
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
